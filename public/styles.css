@@ -65,6 +65,21 @@ main { width: min(100% - 2rem, 90rem); margin: 0 auto; padding: 3rem 0 5rem; }
 .metric-card strong { display: block; overflow: hidden; margin-bottom: 0.25rem; font: 650 clamp(1.25rem, 2.2vw, 1.7rem) var(--mono); text-overflow: ellipsis; }
 .metric-card small { color: #718593; font-size: 0.75rem; }
 
+.world-clock-panel { margin-bottom: 0.75rem; }
+.clock-heading { align-items: end; }
+.clock-heading > small { max-width: 28rem; text-align: right; }
+.clock-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); }
+.clock-card { min-width: 0; padding: 1rem; border-right: 1px solid var(--line); background: #091119; }
+.clock-card:last-child { border-right: 0; }
+.clock-card.primary-clock { background: rgba(50, 215, 210, 0.075); box-shadow: inset 0 3px 0 var(--cyan); }
+.clock-location { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1.25rem; }
+.clock-location strong { font-size: 0.9rem; }
+.country-code { display: inline-grid; place-items: center; min-width: 1.85rem; height: 1.45rem; border: 1px solid #345064; color: var(--muted); font: 700 0.68rem var(--mono); letter-spacing: 0.06em; }
+.primary-clock .country-code { border-color: var(--cyan); color: var(--cyan); }
+.clock-card time { display: block; overflow: hidden; margin-bottom: 0.3rem; font: 650 clamp(1.15rem, 2vw, 1.6rem)/1 var(--mono); letter-spacing: -0.04em; text-overflow: ellipsis; white-space: nowrap; }
+.clock-card p { margin-bottom: 0.15rem; color: #a7bac5; font-size: 0.8rem; }
+.clock-card small { color: #627684; font: 0.72rem var(--mono); }
+
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 0.75fr); gap: 0.75rem; margin-bottom: 0.75rem; }
 .panel { min-width: 0; padding: 1.25rem; }
 .panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
@@ -122,6 +137,10 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5r
 
 @media (max-width: 72rem) {
   .metric-grid { grid-template-columns: repeat(3, 1fr); }
+  .clock-grid { grid-template-columns: repeat(3, 1fr); }
+  .clock-card { border-bottom: 1px solid var(--line); }
+  .clock-card:nth-child(3) { border-right: 0; }
+  .clock-card:nth-last-child(-n + 2) { border-bottom: 0; }
 }
 @media (max-width: 54rem) {
   .dashboard-grid, .lower-grid { grid-template-columns: 1fr; }
@@ -138,6 +157,10 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.5r
   .hero-row { display: grid; }
   .metric-grid { grid-template-columns: repeat(2, 1fr); }
   .panel-heading, .terminal-heading { display: grid; }
+  .clock-heading > small { text-align: left; }
+  .clock-grid { grid-template-columns: 1fr; }
+  .clock-card, .clock-card:nth-child(3) { border-right: 0; border-bottom: 1px solid var(--line); }
+  .clock-card:last-child { border-bottom: 0; }
   .quick-commands { justify-content: start; }
   .terminal-form { grid-template-columns: auto 1fr; }
   .terminal-form button { grid-column: auto; }

@@ -19,6 +19,7 @@ needs troubleshooting. It works independently of any hosting provider.
 - configurable command timeout, output limit and concurrency
 - system network bytes received/sent and current transfer rates
 - network throughput history sampled every five seconds
+- live India, US Eastern, Central, Mountain and Pacific clocks
 - Node.js process memory, uptime, host memory and system load
 - HTTP request totals, recent requests, response latency and endpoint activity
 - CSRF protection, secure cookies, strict browser security headers and masked IPs

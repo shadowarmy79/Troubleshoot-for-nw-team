@@ -37,9 +37,22 @@ test("health endpoint reports a configured local runtime", async () => {
 
 test("dashboard sends restrictive browser security headers", async () => {
   const response = await fetch(`${baseUrl}/`);
+  const body = await response.text();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
   assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.match(body, /World Clock/i);
+  assert.match(body, /clock-india/);
+});
+
+test("world clock uses India and the four main continental US time zones", async () => {
+  const response = await fetch(`${baseUrl}/app.js`);
+  const source = await response.text();
+  assert.equal(response.status, 200);
+  for (const zone of ["Asia/Kolkata", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles"]) {
+    assert.match(source, new RegExp(zone.replace("/", "\\/")));
+    assert.doesNotThrow(() => new Intl.DateTimeFormat("en-US", { timeZone: zone, dateStyle: "medium", timeStyle: "medium" }).format(new Date()));
+  }
 });
 
 test("monitoring APIs reject unauthenticated requests", async () => {

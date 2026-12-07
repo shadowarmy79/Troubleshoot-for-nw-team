@@ -7,6 +7,14 @@ const state = {
   commandRunning: false,
 };
 
+const worldClocks = [
+  { id: "india", timeZone: "Asia/Kolkata" },
+  { id: "us-eastern", timeZone: "America/New_York" },
+  { id: "us-central", timeZone: "America/Chicago" },
+  { id: "us-mountain", timeZone: "America/Denver" },
+  { id: "us-pacific", timeZone: "America/Los_Angeles" },
+];
+
 const elements = {
   loginView: document.querySelector("#login-view"),
   appView: document.querySelector("#app-view"),
@@ -28,7 +36,9 @@ document.addEventListener("DOMContentLoaded", bootstrap);
 async function bootstrap() {
   bindEvents();
   updateClock();
+  updateWorldClocks();
   setInterval(updateClock, 1000);
+  setInterval(updateWorldClocks, 1000);
   try {
     const session = await api("/api/session");
     if (session.authenticated) {
@@ -381,6 +391,36 @@ async function api(url, options = {}) {
 
 function updateClock() {
   setText("clock", new Date().toLocaleTimeString([], { hour12: false }));
+}
+
+function updateWorldClocks() {
+  const now = new Date();
+  for (const clock of worldClocks) {
+    const timeElement = document.getElementById(`clock-${clock.id}`);
+    const time = new Intl.DateTimeFormat("en-US", {
+      timeZone: clock.timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).format(now);
+    const date = new Intl.DateTimeFormat("en-US", {
+      timeZone: clock.timeZone,
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    }).format(now);
+    const zoneName = new Intl.DateTimeFormat("en-US", {
+      timeZone: clock.timeZone,
+      timeZoneName: "short",
+    }).formatToParts(now).find((part) => part.type === "timeZoneName")?.value || clock.timeZone;
+    if (timeElement) {
+      timeElement.textContent = time;
+      timeElement.dateTime = now.toISOString();
+    }
+    setText(`date-${clock.id}`, date);
+    setText(`zone-${clock.id}`, `${zoneName} · ${clock.timeZone}`);
+  }
 }
 
 function setText(id, value) {
