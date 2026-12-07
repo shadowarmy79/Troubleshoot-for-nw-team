@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Authenticated Node.js application diagnostics and traffic monitoring dashboard.">
+    <title>Server Troubleshooter</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <section class="login-shell" id="login-view" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="product-mark" aria-hidden="true">ST</div>
+        <p class="eyebrow">PRIVATE OPERATIONS CONSOLE</p>
+        <h1 id="login-title">Server Troubleshooter</h1>
+        <p class="login-copy">Monitor this machine, inspect runtime health, and use an authenticated local shell from one private console.</p>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" value="admin001" required autofocus>
+          <label for="password">Administrator password</label>
+          <div class="password-row">
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="primary-button" type="submit">Sign in</button>
+          </div>
+          <p class="form-message" id="login-message" role="alert"></p>
+        </form>
+        <div class="security-note">
+          <span class="security-icon" aria-hidden="true">◆</span>
+          <span>Loopback-only by default · secure session · unrestricted shell after login</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell hidden" id="app-view">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="product-mark small" aria-hidden="true">ST</div>
+          <div>
+            <p class="eyebrow">OPERATIONS CONSOLE</p>
+            <h1>Server Troubleshooter</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-indicator"><span></span> Live telemetry</div>
+          <time id="clock">--:--:--</time>
+          <button class="ghost-button" id="logout-button" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-row" aria-labelledby="overview-heading">
+          <div>
+            <p class="eyebrow">SYSTEM OVERVIEW</p>
+            <h2 id="overview-heading">Application health at a glance</h2>
+            <p class="muted">Live measurements from this Node.js process and local network adapters.</p>
+          </div>
+          <div class="health-badge"><span></span><strong id="health-label">Healthy</strong><small id="health-detail">checking runtime</small></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Key metrics">
+          <article class="metric-card">
+            <p>Requests</p><strong id="requests-value">0</strong><small id="active-value">0 active</small>
+          </article>
+          <article class="metric-card">
+            <p>Machine received</p><strong id="inbound-value">0 B</strong><small id="inbound-rate">0 B/s current rate</small>
+          </article>
+          <article class="metric-card">
+            <p>Machine sent</p><strong id="outbound-value">0 B</strong><small id="outbound-rate">0 B/s current rate</small>
+          </article>
+          <article class="metric-card">
+            <p>P95 latency</p><strong id="latency-value">0 ms</strong><small id="average-latency">0 ms average</small>
+          </article>
+          <article class="metric-card">
+            <p>Error responses</p><strong id="errors-value">0</strong><small id="error-rate">0% error rate</small>
+          </article>
+          <article class="metric-card">
+            <p>Memory RSS</p><strong id="memory-value">0 B</strong><small id="heap-value">0 B heap used</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel traffic-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">SYSTEM NETWORK MONITOR</p><h3>Adapter throughput history</h3></div>
+              <div class="legend"><span class="inbound-key">Inbound</span><span class="outbound-key">Outbound</span></div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="traffic-chart" viewBox="0 0 900 260" role="img" aria-label="Inbound and outbound traffic chart">
+                <g class="grid-lines" aria-hidden="true"><line x1="0" y1="52" x2="900" y2="52"></line><line x1="0" y1="130" x2="900" y2="130"></line><line x1="0" y1="208" x2="900" y2="208"></line></g>
+                <polyline id="inbound-line" class="chart-line inbound" points=""></polyline>
+                <polyline id="outbound-line" class="chart-line outbound" points=""></polyline>
+              </svg>
+              <div class="chart-axis"><span id="chart-start">30m ago</span><span>now</span></div>
+            </div>
+          </article>
+
+          <article class="panel runtime-panel">
+            <div class="panel-heading"><div><p class="eyebrow">RUNTIME</p><h3>Process status</h3></div></div>
+            <dl class="runtime-list">
+              <div><dt>Node.js</dt><dd id="node-version">—</dd></div>
+              <div><dt>Platform</dt><dd id="platform-value">—</dd></div>
+              <div><dt>Process uptime</dt><dd id="process-uptime">—</dd></div>
+              <div><dt>Host uptime</dt><dd id="host-uptime">—</dd></div>
+              <div><dt>Free host memory</dt><dd id="free-memory">—</dd></div>
+              <div><dt>Load average</dt><dd id="load-value">—</dd></div>
+              <div><dt>Command shell</dt><dd id="shell-value">—</dd></div>
+            </dl>
+          </article>
+        </section>
+
+        <section class="panel terminal-panel" aria-labelledby="terminal-heading">
+          <div class="panel-heading terminal-heading">
+            <div><p class="eyebrow">AUTHENTICATED LOCAL SHELL</p><h3 id="terminal-heading">Troubleshooting terminal</h3></div>
+            <div class="quick-commands" aria-label="Command suggestions">
+              <button type="button" data-command="whoami">whoami</button>
+              <button type="button" data-command="pwd">pwd</button>
+              <button type="button" data-command="git status">git status</button>
+              <button type="button" data-command="node --version">node --version</button>
+              <button type="button" data-command="netstat -ano">netstat</button>
+            </div>
+          </div>
+          <div class="terminal-window" id="terminal-output" aria-live="polite" aria-label="Diagnostic command output">
+            <div class="terminal-entry system-output">Authenticated local shell. Commands run with the permissions of this Node.js process.</div>
+          </div>
+          <form class="terminal-form" id="terminal-form">
+            <label for="terminal-input" class="terminal-prompt" id="terminal-prompt">local:$</label>
+            <input id="terminal-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="Enter any shell command">
+            <button type="submit">Run</button>
+            <button class="cancel-button hidden" id="cancel-command" type="button">Cancel</button>
+          </form>
+        </section>
+
+        <section class="dashboard-grid lower-grid">
+          <article class="panel requests-panel">
+            <div class="panel-heading"><div><p class="eyebrow">REQUEST TRACE</p><h3>Recent application traffic</h3></div><small>Client IPs are masked</small></div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Time</th><th>Request</th><th>Status</th><th>Latency</th><th>In / Out</th><th>Client</th></tr></thead>
+                <tbody id="requests-table"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel routes-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ENDPOINTS</p><h3>Most active routes</h3></div></div>
+            <div id="routes-list" class="routes-list"><p class="empty-state">No traffic recorded yet.</p></div>
+          </article>
+        </section>
+      </main>
+      <footer><span>Server Troubleshooter</span><span>Local machine monitoring · authenticated unrestricted shell</span></footer>
+    </div>
+  </body>
+</html>
